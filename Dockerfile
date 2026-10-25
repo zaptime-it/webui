@@ -4,7 +4,7 @@ WORKDIR /usr/src/app
 
 RUN corepack enable pnpm
 
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY patches ./patches
 
 RUN apt-get update && \
