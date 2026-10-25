@@ -32,21 +32,21 @@
 <svelte:head>
 	<title>API playground</title>
 	<script
-		src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.32.5/swagger-ui-bundle.js"
-		integrity="sha512-8njFkr+dYTxMuDP/ZNLh/olQ13Xm8UNI6EtBIluL76ClDWbLJwDIUs1iltCjCfkIFTWJZ0ufexfXiBRezjinVw=="
+		src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.34.0/swagger-ui-bundle.js"
+		integrity="sha512-Cuby1KNaQQm1+hiAbUocjmenqyBMH06AzwrLINA0qYSOuQ92jTNvKuopgAI0kJKPXxdKWCxwIhqaDWoVSsYX0Q=="
 		crossorigin="anonymous"
 		referrerpolicy="no-referrer"
 	></script>
 	<script
-		src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.32.5/swagger-ui-standalone-preset.js"
-		integrity="sha512-PzDFKOEV2YYSuAB29kSkriT9BOtRSAdlPNhB/0uw2UxJpxzWNvJInE/oYX7Yeui6hjEXtQzNOE2SL52pp0mDTw=="
+		src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.34.0/swagger-ui-standalone-preset.js"
+		integrity="sha512-GcGxRSY6/1NYeeHn+KLM5jzUNziYb4jZCTR40DpbByKvyTBJKbrEy7ff8p+w/85jsl0iV1pnmZO5E8xI3e1tUQ=="
 		crossorigin="anonymous"
 		referrerpolicy="no-referrer"
 	></script>
 	<link
 		rel="stylesheet"
-		href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.32.5/swagger-ui.css"
-		integrity="sha512-xMCEx1YGY9/YdKYbdQB0N6ZvxbjTT10OnbvJfDcnkxE0P3UjV0jqsK0yrzVGH1OCOdV7CYzCBiqLl+/7g8ZpRQ=="
+		href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.34.0/swagger-ui.css"
+		integrity="sha512-wmKUoxCe8eQ7jJmlpgtdK7Xr5OBA4lZqLHzpM9K4FR08XkqIYTTV7G8IDjOWGhhiU+211eHiB0DksdNBKCPzfw=="
 		crossorigin="anonymous"
 		referrerpolicy="no-referrer"
 	/>
