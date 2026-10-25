@@ -95,7 +95,10 @@ export default defineConfig({
 		// its own Storage polyfill (`'localStorage' in globalThis` is true)
 		// and any `browser`-gated store that calls getItem/setItem crashes.
 		// Disable the stub so jsdom owns localStorage. Harmless on Node 24
-		// where the feature is already off by default.
+		// where the feature is already off by default. Node 26 still needs
+		// it; there the flag is an alias of `--no-webstorage`, which Node 24
+		// rejects as a bad option, so keep this spelling while engines
+		// allows Node 24.
 		execArgv: ['--no-experimental-webstorage'],
 		// The first `await import()` in a file pays the full cold
 		// transform/resolve cost of its module graph (e.g. the Svelte

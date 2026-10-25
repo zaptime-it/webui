@@ -1,8 +1,10 @@
-FROM node:24-bookworm
+FROM node:26-bookworm
 
 WORKDIR /usr/src/app
 
-RUN corepack enable pnpm
+# Node 25+ no longer bundles corepack. Install it from npm so pnpm keeps
+# following the packageManager field in package.json.
+RUN npm install -g corepack@0.36.0 && corepack enable pnpm
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY patches ./patches
