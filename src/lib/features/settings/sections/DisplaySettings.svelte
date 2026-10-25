@@ -158,7 +158,7 @@
 				label={m['section.settings.flMaxBrightness']()}
 				bind:value={data.flMaxBrightness}
 				min={0}
-				max={4095}
+				max={2048}
 				onChange={onFlChange}
 			/>
 

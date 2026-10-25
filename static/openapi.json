@@ -980,7 +980,8 @@
 									"b": {
 										"type": "integer",
 										"minimum": 0,
-										"maximum": 65535
+										"maximum": 2048,
+										"description": "12-bit PWM duty. 2048 (50 %) is a hard ceiling for every\nfrontlight write: the seven channels share one 3V3\nregulator whose output capacitor is undersized.\n"
 									}
 								}
 							}
@@ -992,7 +993,7 @@
 						"description": "successful operation"
 					},
 					"400": {
-						"description": "Missing parameter"
+						"description": "Missing parameter or out of range"
 					}
 				}
 			}
@@ -1001,7 +1002,7 @@
 			"post": {
 				"tags": ["frontlight"],
 				"summary": "Set per-channel frontlight duties (manual override)",
-				"description": "Body is a flat JSON array of 12-bit duty values (0..4095), one\nentry per panel-backlight channel. Length must equal `numScreens`\n(or be empty to clear all channels to 0). Bypasses the DND gate\nand the always-on / lux fader so a debug pattern (e.g. zebra)\npersists until any subsequent block-flash, ambient transition,\nor brightness PATCH resumes uniform fader control.\n",
+				"description": "Body is a flat JSON array of 12-bit duty values (0..2048, the\nfrontlight ceiling), one entry per panel-backlight channel. Length must equal `numScreens`\n(or be empty to clear all channels to 0). Bypasses the DND gate\nand the always-on / lux fader so a debug pattern (e.g. zebra)\npersists until any subsequent block-flash, ambient transition,\nor brightness PATCH resumes uniform fader control.\n",
 				"security": [
 					{
 						"basicAuth": []
@@ -1016,7 +1017,7 @@
 								"items": {
 									"type": "integer",
 									"minimum": 0,
-									"maximum": 4095
+									"maximum": 2048
 								}
 							},
 							"example": [2048, 0, 2048, 0, 2048, 0, 2048]
@@ -1604,11 +1605,11 @@
 							},
 							"duties": {
 								"type": "array",
-								"description": "Per-channel current 12-bit duty (0..4095). One entry per panel.",
+								"description": "Per-channel current 12-bit duty (0..2048, the frontlight ceiling). One entry per panel.",
 								"items": {
 									"type": "integer",
 									"minimum": 0,
-									"maximum": 4095
+									"maximum": 2048
 								}
 							},
 							"targetDuty": {
@@ -1676,6 +1677,57 @@
 							},
 							"frontlight": {
 								"type": "integer"
+							}
+						}
+					},
+					"reset": {
+						"type": "object",
+						"description": "Why the chip reset, persisted across boots. Coredumps only cover\npanics; this also catches brownouts, watchdogs and power cycles,\nso it is the block to paste into a support request about random\nreboots. Counters live in NVS and survive OTA updates.\n",
+						"properties": {
+							"reason": {
+								"type": "string",
+								"description": "Reason for the current boot.",
+								"enum": [
+									"unknown",
+									"poweron",
+									"external",
+									"software",
+									"panic",
+									"int_wdt",
+									"task_wdt",
+									"wdt",
+									"deepsleep",
+									"brownout",
+									"sdio",
+									"usb",
+									"jtag",
+									"efuse",
+									"power_glitch",
+									"cpu_lockup"
+								]
+							},
+							"history": {
+								"type": "array",
+								"description": "Last (up to) four reset reasons, newest first.",
+								"items": {
+									"type": "string"
+								}
+							},
+							"boots": {
+								"type": "integer",
+								"description": "Boots counted since NVS was last erased."
+							},
+							"brownouts": {
+								"type": "integer",
+								"description": "Boots that followed a brownout reset."
+							},
+							"crashes": {
+								"type": "integer",
+								"description": "Boots that followed a panic, watchdog or CPU lock-up reset."
+							},
+							"prevUptimeS": {
+								"type": ["integer", "null"],
+								"description": "Uptime in seconds the previous session reached (10 s\nresolution). Null after a power-on reset, when the RTC\nmemory holding it is lost.\n"
 							}
 						}
 					}
@@ -2057,7 +2109,9 @@
 						"type": "boolean"
 					},
 					"flMaxBrightness": {
-						"type": "integer"
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 2048
 					},
 					"flAlwaysOn": {
 						"type": "boolean"

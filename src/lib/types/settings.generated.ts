@@ -325,7 +325,7 @@ export const settingsFieldMeta: readonly SettingsFieldMeta[] = [
 		kind: 'number',
 		bootOnly: false,
 		minValue: 0,
-		maxValue: 65535,
+		maxValue: 2048,
 		defaultBool: false,
 		defaultInt: 2048,
 		defaultStr: ''
@@ -1029,7 +1029,7 @@ export const settingsFieldSchemas = {
 	flEffectDelay: v.pipe(v.number(), v.minValue(0), v.maxValue(1000)),
 	flFlashOnUpd: v.boolean(),
 	flFlashOnZap: v.boolean(),
-	flMaxBrightness: v.pipe(v.number(), v.minValue(0), v.maxValue(65535)),
+	flMaxBrightness: v.pipe(v.number(), v.minValue(0), v.maxValue(2048)),
 	flOffOnDnd: v.boolean(),
 	flOffWhenDark: v.boolean(),
 	fontName: v.string(),

@@ -580,17 +580,24 @@ paths:
               type: object
               required: [b]
               properties:
-                b: { type: integer, minimum: 0, maximum: 65535 }
+                b:
+                  type: integer
+                  minimum: 0
+                  maximum: 2048
+                  description: |
+                    12-bit PWM duty. 2048 (50 %) is a hard ceiling for every
+                    frontlight write: the seven channels share one 3V3
+                    regulator whose output capacitor is undersized.
       responses:
         '200': { description: successful operation }
-        '400': { description: Missing parameter }
+        '400': { description: Missing parameter or out of range }
   '/api/frontlight/set':
     post:
       tags: [frontlight]
       summary: Set per-channel frontlight duties (manual override)
       description: |
-        Body is a flat JSON array of 12-bit duty values (0..4095), one
-        entry per panel-backlight channel. Length must equal `numScreens`
+        Body is a flat JSON array of 12-bit duty values (0..2048, the
+        frontlight ceiling), one entry per panel-backlight channel. Length must equal `numScreens`
         (or be empty to clear all channels to 0). Bypasses the DND gate
         and the always-on / lux fader so a debug pattern (e.g. zebra)
         persists until any subsequent block-flash, ambient transition,
@@ -602,7 +609,7 @@ paths:
           application/json:
             schema:
               type: array
-              items: { type: integer, minimum: 0, maximum: 4095 }
+              items: { type: integer, minimum: 0, maximum: 2048 }
             example: [2048, 0, 2048, 0, 2048, 0, 2048]
       responses:
         '200': { description: successful operation }
@@ -997,8 +1004,8 @@ components:
               description: True when at least one channel is non-zero.
             duties:
               type: array
-              description: Per-channel current 12-bit duty (0..4095). One entry per panel.
-              items: { type: integer, minimum: 0, maximum: 4095 }
+              description: Per-channel current 12-bit duty (0..2048, the frontlight ceiling). One entry per panel.
+              items: { type: integer, minimum: 0, maximum: 2048 }
             targetDuty:
               type: integer
               description: Where the global fader is heading (single-value approximation).
@@ -1036,6 +1043,51 @@ components:
             buttons: { type: integer }
             led: { type: integer }
             frontlight: { type: integer }
+        reset:
+          type: object
+          description: |
+            Why the chip reset, persisted across boots. Coredumps only cover
+            panics; this also catches brownouts, watchdogs and power cycles,
+            so it is the block to paste into a support request about random
+            reboots. Counters live in NVS and survive OTA updates.
+          properties:
+            reason:
+              type: string
+              description: Reason for the current boot.
+              enum:
+                [
+                  unknown,
+                  poweron,
+                  external,
+                  software,
+                  panic,
+                  int_wdt,
+                  task_wdt,
+                  wdt,
+                  deepsleep,
+                  brownout,
+                  sdio,
+                  usb,
+                  jtag,
+                  efuse,
+                  power_glitch,
+                  cpu_lockup
+                ]
+            history:
+              type: array
+              description: Last (up to) four reset reasons, newest first.
+              items: { type: string }
+            boots: { type: integer, description: Boots counted since NVS was last erased. }
+            brownouts: { type: integer, description: Boots that followed a brownout reset. }
+            crashes:
+              type: integer
+              description: Boots that followed a panic, watchdog or CPU lock-up reset.
+            prevUptimeS:
+              type: [integer, 'null']
+              description: |
+                Uptime in seconds the previous session reached (10 s
+                resolution). Null after a power-on reset, when the RTC
+                memory holding it is lost.
     DiagHeapPool:
       type: object
       description: One allocator-capability pool's live `multi_heap_info_t`.
@@ -1286,7 +1338,7 @@ components:
           description: True when the device has a non-empty WebUI auth password stored.
         hasFrontlight: { type: boolean }
         flDisable: { type: boolean }
-        flMaxBrightness: { type: integer }
+        flMaxBrightness: { type: integer, minimum: 0, maximum: 2048 }
         flAlwaysOn: { type: boolean }
         flEffectDelay: { type: integer }
         flFlashOnUpd: { type: boolean }
