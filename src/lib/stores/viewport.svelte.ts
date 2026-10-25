@@ -5,7 +5,7 @@
  * `viewport.size` and map it themselves.
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 export type ViewportSize = 'sm' | 'md' | 'lg';
 

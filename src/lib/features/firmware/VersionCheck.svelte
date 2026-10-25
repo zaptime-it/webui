@@ -1,12 +1,12 @@
 <script lang="ts">
 	import Hourglass from '@lucide/svelte/icons/hourglass';
-	import * as m from '$lib/paraglide/messages';
-	import { settingsStore } from '$lib/stores/settings.svelte';
-	import { statusStore } from '$lib/stores/status.svelte';
-	import { fetchLatestRelease } from '$lib/api/external';
-	import { firmwareAutoUpdate } from '$lib/api/client';
-	import { toast } from '$lib/stores/toast.svelte';
-	import { compareVersions } from '$lib/util/version';
+	import * as m from '#lib/paraglide/messages.js';
+	import { settingsStore } from '#lib/stores/settings.svelte.js';
+	import { statusStore } from '#lib/stores/status.svelte.js';
+	import { fetchLatestRelease } from '#lib/api/external.js';
+	import { firmwareAutoUpdate } from '#lib/api/client.js';
+	import { toast } from '#lib/stores/toast.svelte.js';
+	import { compareVersions } from '#lib/util/version.js';
 
 	const settings = $derived(settingsStore.data);
 	const status = $derived(statusStore.data);

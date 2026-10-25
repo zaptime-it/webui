@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { settingsStore } from '$lib/stores/settings.svelte';
-	import { statusStore } from '$lib/stores/status.svelte';
-	import { showScreen } from '$lib/api/client';
-	import { quickJumpScreens } from '$lib/util/screens';
+	import { settingsStore } from '#lib/stores/settings.svelte.js';
+	import { statusStore } from '#lib/stores/status.svelte.js';
+	import { showScreen } from '#lib/api/client.js';
+	import { quickJumpScreens } from '#lib/util/screens.js';
 
 	const settings = $derived(settingsStore.data);
 	const status = $derived(statusStore.data);

@@ -25,7 +25,7 @@ import {
 	uploadFirmware,
 	uploadWebUi
 } from './client';
-import { PUBLIC_BASE_URL } from '$lib/config';
+import { PUBLIC_BASE_URL } from '#lib/config.js';
 
 // Mirror client.ts's internal `url()` helper. PUBLIC_BASE_URL is empty for
 // production (device-served) builds but is set to a real device in local
@@ -479,23 +479,23 @@ describe('URL helpers', () => {
 
 // The absolute-base-URL branches of previewWsUrl can only be exercised by
 // changing PUBLIC_BASE_URL, which is read at import time — so re-import the
-// module with a mocked $lib/config in an isolated registry.
+// module with a mocked #lib/config in an isolated registry.
 describe('previewWsUrl scheme conversion (absolute PUBLIC_BASE_URL)', () => {
 	afterEach(() => {
 		vi.resetModules();
-		vi.doUnmock('$lib/config');
+		vi.doUnmock('#lib/config.js');
 	});
 
 	test('https base → wss', async () => {
 		vi.resetModules();
-		vi.doMock('$lib/config', () => ({ PUBLIC_BASE_URL: 'https://dev.box' }));
+		vi.doMock('#lib/config.js', () => ({ PUBLIC_BASE_URL: 'https://dev.box' }));
 		const { previewWsUrl: pw } = await import('./client');
 		expect(pw()).toBe('wss://dev.box/api/preview/ws');
 	});
 
 	test('http base → ws', async () => {
 		vi.resetModules();
-		vi.doMock('$lib/config', () => ({ PUBLIC_BASE_URL: 'http://dev.box' }));
+		vi.doMock('#lib/config.js', () => ({ PUBLIC_BASE_URL: 'http://dev.box' }));
 		const { previewWsUrl: pw } = await import('./client');
 		expect(pw()).toBe('ws://dev.box/api/preview/ws');
 	});

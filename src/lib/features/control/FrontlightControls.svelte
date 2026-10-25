@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
-	import { frontlightOn, frontlightOff, frontlightFlash } from '$lib/api/client';
+	import * as m from '#lib/paraglide/messages.js';
+	import { frontlightOn, frontlightOff, frontlightFlash } from '#lib/api/client.js';
 
 	const on = () => {
 		frontlightOn().catch(() => {});

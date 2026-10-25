@@ -5,7 +5,7 @@
 		currentLocale,
 		getFlagEmoji,
 		type SupportedLocale
-	} from '$lib/i18n.svelte';
+	} from '#lib/i18n.svelte.js';
 
 	const current = $derived(currentLocale.value);
 

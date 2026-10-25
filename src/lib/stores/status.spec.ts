@@ -17,7 +17,7 @@ type Handlers = {
 };
 let capturedHandlers: Handlers | null = null;
 
-vi.mock('$lib/api/sse', () => ({
+vi.mock('#lib/api/sse.js', () => ({
 	connectStatusStream: (h: Handlers) => {
 		capturedHandlers = h;
 		return () => {
@@ -26,7 +26,7 @@ vi.mock('$lib/api/sse', () => ({
 	}
 }));
 
-vi.mock('$lib/api/client', () => ({
+vi.mock('#lib/api/client.js', () => ({
 	getStatus: vi.fn()
 }));
 

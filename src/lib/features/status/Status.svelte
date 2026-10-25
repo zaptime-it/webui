@@ -1,16 +1,16 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
-	import { settingsStore } from '$lib/stores/settings.svelte';
-	import { statusStore } from '$lib/stores/status.svelte';
-	import { pauseTimer, timerRestart, dndEnable, dndDisable } from '$lib/api/client';
-	import { toUptimeString } from '$lib/util/format';
+	import * as m from '#lib/paraglide/messages.js';
+	import { settingsStore } from '#lib/stores/settings.svelte.js';
+	import { statusStore } from '#lib/stores/status.svelte.js';
+	import { pauseTimer, timerRestart, dndEnable, dndDisable } from '#lib/api/client.js';
+	import { toUptimeString } from '#lib/util/format.js';
 
-	import FramebufferPreview from '$lib/features/status/FramebufferPreview.svelte';
+	import FramebufferPreview from '#lib/features/status/FramebufferPreview.svelte';
 	import ScreenButtons from './ScreenButtons.svelte';
 	import CurrencyButtons from './CurrencyButtons.svelte';
 	import ResourceBars from './ResourceBars.svelte';
 	import ConnectionStatus from './ConnectionStatus.svelte';
-	import LedSwatch from '$lib/ui/LedSwatch.svelte';
+	import LedSwatch from '#lib/ui/LedSwatch.svelte';
 
 	const settings = $derived(settingsStore.data);
 	const status = $derived(statusStore.data);

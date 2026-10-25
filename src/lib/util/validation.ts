@@ -12,9 +12,9 @@
  * every reactive update.
  */
 
-import type { Settings } from '$lib/types/settings';
-import { DataSourceType } from '$lib/types/settings';
-import { isValidHexPubKey, isValidNostrRelayUrl } from '$lib/util/nostr';
+import type { Settings } from '#lib/types/settings.js';
+import { DataSourceType } from '#lib/types/settings.js';
+import { isValidHexPubKey, isValidNostrRelayUrl } from '#lib/util/nostr.js';
 
 export interface FieldValidationError {
 	/** DOM id of the offending input — used to anchor + focus. */

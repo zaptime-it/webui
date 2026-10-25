@@ -95,7 +95,7 @@ test('settings panel renders with a partial settings fixture (no runtime binding
  *  `fetch('/zones.json')` in `onMount`, which silently did nothing when the
  *  asset wasn't served (e.g. on the LittleFS deploy target) and left the
  *  dropdown empty. The list is now imported synchronously from
- *  `$lib/timezones.json` and baked into the JS bundle, so the `<select>` must
+ *  `#lib/timezones.json` and baked into the JS bundle, so the `<select>` must
  *  always contain the full IANA list (>= 400 entries). */
 test('timezone selector is populated with the full IANA list', async ({ page }) => {
 	await page.goto('/');

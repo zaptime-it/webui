@@ -1,12 +1,12 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
-	import CollapseCard from '$lib/ui/CollapseCard.svelte';
-	import Field from '$lib/ui/Field.svelte';
-	import SwitchField from '$lib/ui/SwitchField.svelte';
-	import { settingsStore } from '$lib/stores/settings.svelte';
-	import { DataSourceType } from '$lib/types/settings';
-	import { isValidHexPubKey, getPubKey, isValidNpub } from '$lib/util/nostr';
-	import { toast } from '$lib/stores/toast.svelte';
+	import * as m from '#lib/paraglide/messages.js';
+	import CollapseCard from '#lib/ui/CollapseCard.svelte';
+	import Field from '#lib/ui/Field.svelte';
+	import SwitchField from '#lib/ui/SwitchField.svelte';
+	import { settingsStore } from '#lib/stores/settings.svelte.js';
+	import { DataSourceType } from '#lib/types/settings.js';
+	import { isValidHexPubKey, getPubKey, isValidNpub } from '#lib/util/nostr.js';
+	import { toast } from '#lib/stores/toast.svelte.js';
 	import NostrRelayList from './NostrRelayList.svelte';
 
 	interface Props {

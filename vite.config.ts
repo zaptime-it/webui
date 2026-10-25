@@ -8,6 +8,7 @@ import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import * as process from 'node:process';
 import { fileURLToPath } from 'node:url';
+import { kitConfig } from './kit.config.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -31,7 +32,7 @@ export default defineConfig({
 			// across the bundle; locale-modules avoids that duplication.
 			outputStructure: 'locale-modules'
 		}),
-		sveltekit(),
+		sveltekit(kitConfig),
 		// Opt-in bundle analyzer. `pnpm build:report` (or any other build
 		// invoked with ANALYZE=1) drops a treemap at <repo>/stats.html so
 		// we can spot what's pulling weight on the LittleFS partition.
@@ -51,7 +52,12 @@ export default defineConfig({
 			: []),
 		{
 			name: 'postbuild-cleanup',
-			closeBundle: {
+			apply: 'build',
+			// SvelteKit 3 runs the adapter in its own `buildApp` post hook, after
+			// every bundle has closed, so a `closeBundle` hook would fire before
+			// adapter-static writes the fallback. Post hooks run in plugin
+			// order, and this plugin sits after sveltekit().
+			buildApp: {
 				order: 'post',
 				async handler() {
 					await dropFallbackHtml();
@@ -65,9 +71,9 @@ export default defineConfig({
 		// and not deprecated like `minify: 'esbuild'`.
 		chunkSizeWarningLimit: 550,
 		// No rollupOptions.output here on purpose: SvelteKit's
-		// `bundleStrategy: 'single'` (svelte.config.js) owns cssCodeSplit and
+		// `bundleStrategy: 'single'` (kit.config.ts) owns cssCodeSplit and
 		// the entry/chunk/asset file names, and the LittleFS filename
-		// shortening lives in patches/@sveltejs__kit@2.63.0.patch. Anything set
+		// shortening lives in patches/@sveltejs__kit@3.1.0.patch. Anything set
 		// here is overridden by SvelteKit (it logs a "will be overridden"
 		// notice either way), so it would be dead config.
 		rolldownOptions: {
@@ -100,8 +106,7 @@ export default defineConfig({
 		// runs still finish in milliseconds.
 		testTimeout: 20_000,
 		alias: {
-			$app: path.resolve('./src/mocks/$app'),
-			$lib: path.resolve('./src/lib')
+			$app: path.resolve('./src/mocks/$app')
 		}
 	},
 	// Only override resolve.conditions under Vitest. As of Vite 6 the field

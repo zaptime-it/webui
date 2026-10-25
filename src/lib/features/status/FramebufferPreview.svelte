@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { previewWsUrl } from '$lib/api/client';
-	import { settingsStore } from '$lib/stores/settings.svelte';
-	import { statusStore } from '$lib/stores/status.svelte';
-	import { theme } from '$lib/stores/theme.svelte';
+	import { previewWsUrl } from '#lib/api/client.js';
+	import { settingsStore } from '#lib/stores/settings.svelte.js';
+	import { statusStore } from '#lib/stores/status.svelte.js';
+	import { theme } from '#lib/stores/theme.svelte.js';
 	import {
 		decodeFramebufferPreviewPacket,
 		framebufferBitToLuma,

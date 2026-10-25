@@ -2,11 +2,11 @@
  * Valibot schemas for `/api/settings` and `/api/status` payloads — the
  * single source of truth for both runtime validation and the TypeScript
  * shape of the data. `Settings` and `Status` are inferred from these
- * schemas (see `$lib/types/settings`, `$lib/types/status`); adding a new
+ * schemas (see `#lib/types/settings`, `#lib/types/status`); adding a new
  * firmware field is one edit here, not two.
  *
  * The per-field schemas for keys covered by the firmware's `kFields`
- * table come from `$lib/types/settings.generated` (regenerated from
+ * table come from `#lib/types/settings.generated.js` (regenerated from
  * `components/settings/include/settings/schema.hpp` via
  * `pnpm generate:settings-meta`). Numeric fields carry their min/max
  * bounds, so a bug that pushes a value out of range fails the cold-start
@@ -21,7 +21,7 @@
  */
 
 import * as v from 'valibot';
-import { settingsFieldSchemas } from '$lib/types/settings.generated';
+import { settingsFieldSchemas } from '#lib/types/settings.generated.js';
 
 /* ---------- shared shapes ---------- */
 

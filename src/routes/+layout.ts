@@ -1,7 +1,7 @@
 import '../app.css';
 
-import { browser } from '$app/environment';
-import { initLocale } from '$lib/i18n.svelte';
+import { browser } from '$app/env';
+import { initLocale } from '#lib/i18n.svelte.js';
 import type { LayoutLoad } from './$types';
 
 export const load: LayoutLoad = async () => {

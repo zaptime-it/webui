@@ -2,6 +2,7 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
+import { kitConfig } from './kit.config.ts';
 
 export default defineConfig({
 	plugins: [
@@ -14,7 +15,7 @@ export default defineConfig({
 			// locale-modules bundle that ships to the device.
 			outputStructure: 'locale-modules'
 		}),
-		sveltekit()
+		sveltekit(kitConfig)
 	],
 	build: {
 		// No minify override → uses rolldown-vite's default oxc minifier

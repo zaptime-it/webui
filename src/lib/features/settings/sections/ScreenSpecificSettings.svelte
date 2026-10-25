@@ -1,10 +1,10 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
-	import CollapseCard from '$lib/ui/CollapseCard.svelte';
-	import SelectField from '$lib/ui/SelectField.svelte';
-	import SwitchField from '$lib/ui/SwitchField.svelte';
-	import { settingsStore } from '$lib/stores/settings.svelte';
-	import { previewSatsSymbol, previewSuffixPrice } from '$lib/util/screenPreview';
+	import * as m from '#lib/paraglide/messages.js';
+	import CollapseCard from '#lib/ui/CollapseCard.svelte';
+	import SelectField from '#lib/ui/SelectField.svelte';
+	import SwitchField from '#lib/ui/SwitchField.svelte';
+	import { settingsStore } from '#lib/stores/settings.svelte.js';
+	import { previewSatsSymbol, previewSuffixPrice } from '#lib/util/screenPreview.js';
 
 	// 16 sats-symbol glyphs at U+E000..U+E00F of the SatoshiSymbol font.
 	// Each variant index maps to the codepoint at the same offset; the

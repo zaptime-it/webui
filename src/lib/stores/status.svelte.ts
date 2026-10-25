@@ -4,10 +4,10 @@
  * reimplement them in each component.
  */
 
-import { browser } from '$app/environment';
-import { getStatus } from '$lib/api/client';
-import { connectStatusStream } from '$lib/api/sse';
-import type { Status, StatusState } from '$lib/types/status';
+import { browser } from '$app/env';
+import { getStatus } from '#lib/api/client.js';
+import { connectStatusStream } from '#lib/api/sse.js';
+import type { Status, StatusState } from '#lib/types/status.js';
 
 // RSSI → percent linear mapping. -100 dBm reads as 0 % (link near death),
 // -50 dBm reads as 100 % (excellent). Anything stronger than -50 dBm

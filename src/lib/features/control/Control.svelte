@@ -1,11 +1,11 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
-	import { settingsStore } from '$lib/stores/settings.svelte';
-	import { restartClock, forceFullRefresh, showText } from '$lib/api/client';
+	import * as m from '#lib/paraglide/messages.js';
+	import { settingsStore } from '#lib/stores/settings.svelte.js';
+	import { restartClock, forceFullRefresh, showText } from '#lib/api/client.js';
 	import LedColorPickers from './LedColorPickers.svelte';
 	import FrontlightControls from './FrontlightControls.svelte';
 	import SystemInfo from './SystemInfo.svelte';
-	import FirmwareUpdater from '$lib/features/firmware/FirmwareUpdater.svelte';
+	import FirmwareUpdater from '#lib/features/firmware/FirmwareUpdater.svelte';
 
 	const data = $derived(settingsStore.data);
 

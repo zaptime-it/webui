@@ -1,13 +1,13 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
-	import CollapseCard from '$lib/ui/CollapseCard.svelte';
-	import NumberField from '$lib/ui/NumberField.svelte';
-	import RangeField from '$lib/ui/RangeField.svelte';
-	import ColorField from '$lib/ui/ColorField.svelte';
-	import SelectField from '$lib/ui/SelectField.svelte';
-	import SwitchField from '$lib/ui/SwitchField.svelte';
-	import { settingsStore } from '$lib/stores/settings.svelte';
-	import { frontlightBrightness } from '$lib/api/client';
+	import * as m from '#lib/paraglide/messages.js';
+	import CollapseCard from '#lib/ui/CollapseCard.svelte';
+	import NumberField from '#lib/ui/NumberField.svelte';
+	import RangeField from '#lib/ui/RangeField.svelte';
+	import ColorField from '#lib/ui/ColorField.svelte';
+	import SelectField from '#lib/ui/SelectField.svelte';
+	import SwitchField from '#lib/ui/SwitchField.svelte';
+	import { settingsStore } from '#lib/stores/settings.svelte.js';
+	import { frontlightBrightness } from '#lib/api/client.js';
 
 	interface Props {
 		isOpen?: boolean;

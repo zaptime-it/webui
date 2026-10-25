@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import * as m from '$lib/paraglide/messages';
-	import ThemeToggle from '$lib/ui/ThemeToggle.svelte';
-	import LanguageMenu from '$lib/ui/LanguageMenu.svelte';
-	import Toasts from '$lib/ui/Toasts.svelte';
-	import { currentLocale } from '$lib/i18n.svelte';
-	import { activeSection } from '$lib/stores/activeSection.svelte';
+	import * as m from '#lib/paraglide/messages.js';
+	import ThemeToggle from '#lib/ui/ThemeToggle.svelte';
+	import LanguageMenu from '#lib/ui/LanguageMenu.svelte';
+	import Toasts from '#lib/ui/Toasts.svelte';
+	import { currentLocale } from '#lib/i18n.svelte.js';
+	import { activeSection } from '#lib/stores/activeSection.svelte.js';
 
 	interface Props {
 		children?: import('svelte').Snippet;

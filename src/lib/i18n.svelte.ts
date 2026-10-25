@@ -1,10 +1,10 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import {
 	setLocale as paraglideSetLocale,
 	getLocale as paraglideGetLocale,
 	locales,
 	isLocale
-} from '$lib/paraglide/runtime';
+} from '#lib/paraglide/runtime.js';
 
 export type SupportedLocale =
 	| 'en'

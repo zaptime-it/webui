@@ -1,7 +1,7 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
-	import { statusStore } from '$lib/stores/status.svelte';
-	import { settingsStore } from '$lib/stores/settings.svelte';
+	import * as m from '#lib/paraglide/messages.js';
+	import { statusStore } from '#lib/stores/status.svelte.js';
+	import { settingsStore } from '#lib/stores/settings.svelte.js';
 
 	interface Props {
 		uptime?: string;

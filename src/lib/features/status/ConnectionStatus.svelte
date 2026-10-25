@@ -1,8 +1,8 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
-	import { settingsStore } from '$lib/stores/settings.svelte';
-	import { statusStore } from '$lib/stores/status.svelte';
-	import { DataSourceType } from '$lib/types/settings';
+	import * as m from '#lib/paraglide/messages.js';
+	import { settingsStore } from '#lib/stores/settings.svelte.js';
+	import { statusStore } from '#lib/stores/status.svelte.js';
+	import { DataSourceType } from '#lib/types/settings.js';
 
 	const settings = $derived(settingsStore.data);
 	const status = $derived(statusStore.data);

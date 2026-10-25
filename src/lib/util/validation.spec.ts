@@ -1,7 +1,7 @@
 import { describe, test, expect } from 'vitest';
 import { validateSettings } from './validation';
-import type { Settings } from '$lib/types/settings';
-import { DataSourceType } from '$lib/types/settings';
+import type { Settings } from '#lib/types/settings.js';
+import { DataSourceType } from '#lib/types/settings.js';
 
 const fakeSettings = (overrides: Partial<Settings> = {}): Settings =>
 	({

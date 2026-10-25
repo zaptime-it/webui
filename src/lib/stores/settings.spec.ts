@@ -38,7 +38,7 @@ const sampleSettings = (): Settings =>
 const getSettingsMock = vi.fn();
 const patchSettingsMock = vi.fn();
 
-vi.mock('$lib/api/client', () => ({
+vi.mock('#lib/api/client.js', () => ({
 	getSettings: (...args: unknown[]) => getSettingsMock(...args),
 	patchSettings: (...args: unknown[]) => patchSettingsMock(...args)
 }));

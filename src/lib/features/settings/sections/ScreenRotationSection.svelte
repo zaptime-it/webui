@@ -1,8 +1,8 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
-	import CollapseCard from '$lib/ui/CollapseCard.svelte';
+	import * as m from '#lib/paraglide/messages.js';
+	import CollapseCard from '#lib/ui/CollapseCard.svelte';
 	import ScreenRotationList from './ScreenRotationList.svelte';
-	import { settingsStore } from '$lib/stores/settings.svelte';
+	import { settingsStore } from '#lib/stores/settings.svelte.js';
 
 	interface Props {
 		isOpen?: boolean;

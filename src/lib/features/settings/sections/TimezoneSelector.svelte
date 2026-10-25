@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
-	import timezones from '$lib/timezones.json';
+	import * as m from '#lib/paraglide/messages.js';
+	import timezones from '#lib/timezones.json';
 
 	interface Props {
 		value: string;

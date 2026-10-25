@@ -1,8 +1,8 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
-	import Skeleton from '$lib/ui/Skeleton.svelte';
-	import { settingsStore } from '$lib/stores/settings.svelte';
-	import { compareVersions, MIN_FIRMWARE } from '$lib/util/version';
+	import * as m from '#lib/paraglide/messages.js';
+	import Skeleton from '#lib/ui/Skeleton.svelte';
+	import { settingsStore } from '#lib/stores/settings.svelte.js';
+	import { compareVersions, MIN_FIRMWARE } from '#lib/util/version.js';
 
 	const data = $derived(settingsStore.data);
 

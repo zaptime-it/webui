@@ -13,9 +13,9 @@
  */
 
 import { isValiError } from 'valibot';
-import { getSettings, patchSettings } from '$lib/api/client';
-import type { ApiResult, SettingsErrorBody } from '$lib/api/client';
-import type { Settings, SettingsState } from '$lib/types/settings';
+import { getSettings, patchSettings } from '#lib/api/client.js';
+import type { ApiResult, SettingsErrorBody } from '#lib/api/client.js';
+import type { Settings, SettingsState } from '#lib/types/settings.js';
 
 type PristineMap = Map<keyof Settings, string>;
 

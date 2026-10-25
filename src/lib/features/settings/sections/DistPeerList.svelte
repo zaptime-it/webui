@@ -1,7 +1,7 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
-	import { scanDistPeers, type DistScanPeer } from '$lib/api/client';
-	import { toast } from '$lib/stores/toast.svelte';
+	import * as m from '#lib/paraglide/messages.js';
+	import { scanDistPeers, type DistScanPeer } from '#lib/api/client.js';
+	import { toast } from '#lib/stores/toast.svelte.js';
 
 	interface Props {
 		peers: string[];

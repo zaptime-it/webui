@@ -1,15 +1,15 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
-	import CollapseCard from '$lib/ui/CollapseCard.svelte';
-	import Field from '$lib/ui/Field.svelte';
-	import NumberField from '$lib/ui/NumberField.svelte';
-	import SelectField from '$lib/ui/SelectField.svelte';
-	import SwitchField from '$lib/ui/SwitchField.svelte';
-	import { settingsStore } from '$lib/stores/settings.svelte';
-	import { isValidHexPubKey, getPubKey, isValidNpub } from '$lib/util/nostr';
-	import { fetchBitaxeInfo, fetchLocalPoolInfo, FetchError } from '$lib/api/external';
-	import { toast } from '$lib/stores/toast.svelte';
-	import { DataSourceType } from '$lib/types/settings';
+	import * as m from '#lib/paraglide/messages.js';
+	import CollapseCard from '#lib/ui/CollapseCard.svelte';
+	import Field from '#lib/ui/Field.svelte';
+	import NumberField from '#lib/ui/NumberField.svelte';
+	import SelectField from '#lib/ui/SelectField.svelte';
+	import SwitchField from '#lib/ui/SwitchField.svelte';
+	import { settingsStore } from '#lib/stores/settings.svelte.js';
+	import { isValidHexPubKey, getPubKey, isValidNpub } from '#lib/util/nostr.js';
+	import { fetchBitaxeInfo, fetchLocalPoolInfo, FetchError } from '#lib/api/external.js';
+	import { toast } from '#lib/stores/toast.svelte.js';
+	import { DataSourceType } from '#lib/types/settings.js';
 	import NostrRelayList from './NostrRelayList.svelte';
 
 	const describeError = (err: unknown, opts: { thing: string }): [string, string] => {

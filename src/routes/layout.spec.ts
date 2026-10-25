@@ -82,7 +82,7 @@ describe('section tabs: driven by activeSection store', () => {
 	});
 
 	test('layout imports the activeSection store', () => {
-		expect(layoutSrc).toContain("from '$lib/stores/activeSection.svelte'");
+		expect(layoutSrc).toContain("from '#lib/stores/activeSection.svelte.js'");
 	});
 
 	test('home page wires IntersectionObserver to activeSection.set, not DOM mutation', () => {

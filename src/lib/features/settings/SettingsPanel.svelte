@@ -1,11 +1,11 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
-	import { browser } from '$app/environment';
-	import { parseSettingsError, restartClock } from '$lib/api/client';
-	import { settingsStore } from '$lib/stores/settings.svelte';
-	import { toast } from '$lib/stores/toast.svelte';
-	import { validateSettings, type FieldValidationError } from '$lib/util/validation';
-	import { screenRotationValidation } from '$lib/stores/screenRotationValidation.svelte';
+	import * as m from '#lib/paraglide/messages.js';
+	import { browser } from '$app/env';
+	import { parseSettingsError, restartClock } from '#lib/api/client.js';
+	import { settingsStore } from '#lib/stores/settings.svelte.js';
+	import { toast } from '#lib/stores/toast.svelte.js';
+	import { validateSettings, type FieldValidationError } from '#lib/util/validation.js';
+	import { screenRotationValidation } from '#lib/stores/screenRotationValidation.svelte.js';
 	import ScreenSpecificSettings from './sections/ScreenSpecificSettings.svelte';
 	import ScreenRotationSection from './sections/ScreenRotationSection.svelte';
 	import CurrencyRotationSection from './sections/CurrencyRotationSection.svelte';
@@ -15,7 +15,7 @@
 	import SystemSettings from './sections/SystemSettings.svelte';
 	import ProxySettings from './sections/ProxySettings.svelte';
 	import DistributedDisplaySettings from './sections/DistributedDisplaySettings.svelte';
-	import { DataSourceType } from '$lib/types/settings';
+	import { DataSourceType } from '#lib/types/settings.js';
 
 	// Map firmware top-level error scopes / pseudo-fields onto the
 	// CollapseCard the user needs to expand to see the offending input.

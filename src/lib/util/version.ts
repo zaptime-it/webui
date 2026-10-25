@@ -1,4 +1,4 @@
-import manifest from '$lib/manifest.json';
+import manifest from '#lib/manifest.json';
 
 // Minimum firmware version this WebUI bundle requires. Bumped in
 // src/lib/manifest.json when the WebUI starts depending on a firmware

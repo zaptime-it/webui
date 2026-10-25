@@ -1,14 +1,14 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
+	import * as m from '#lib/paraglide/messages.js';
 	import Eye from '@lucide/svelte/icons/eye';
 	import EyeOff from '@lucide/svelte/icons/eye-off';
-	import CollapseCard from '$lib/ui/CollapseCard.svelte';
-	import Field from '$lib/ui/Field.svelte';
-	import NumberField from '$lib/ui/NumberField.svelte';
-	import SelectField from '$lib/ui/SelectField.svelte';
-	import SwitchField from '$lib/ui/SwitchField.svelte';
+	import CollapseCard from '#lib/ui/CollapseCard.svelte';
+	import Field from '#lib/ui/Field.svelte';
+	import NumberField from '#lib/ui/NumberField.svelte';
+	import SelectField from '#lib/ui/SelectField.svelte';
+	import SwitchField from '#lib/ui/SwitchField.svelte';
 	import TimezoneSelector from './TimezoneSelector.svelte';
-	import { settingsStore } from '$lib/stores/settings.svelte';
+	import { settingsStore } from '#lib/stores/settings.svelte.js';
 
 	interface Props {
 		isOpen?: boolean;

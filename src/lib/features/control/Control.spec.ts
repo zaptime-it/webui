@@ -1,7 +1,7 @@
 import { render } from '@testing-library/svelte';
 import { describe, test, expect, beforeEach } from 'vitest';
 import Control from './Control.svelte';
-import { setLocale as paraglideSetLocale } from '$lib/paraglide/runtime';
+import { setLocale as paraglideSetLocale } from '#lib/paraglide/runtime.js';
 
 describe('Control', () => {
 	beforeEach(() => {

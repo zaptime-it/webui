@@ -19,7 +19,7 @@ fallback is intentional: read the labels.
 flowchart LR
 	src[("src/<br/>SvelteKit + Svelte 5 + TS")] --> vite[/"vite build"/]
 	vite --> dist[("dist/<br/>bundle.html + assets")]
-	dist --> rewrap[/"closeBundle hook<br/>(vite.config.ts)"/]
+	dist --> rewrap[/"buildApp post hook<br/>(vite.config.ts)"/]
 	rewrap --> dist2[("dist/<br/>bundle.js + index.html")]
 	dist2 --> gz[/"gzip_build.py<br/>(pnpm build:gz)"/]
 	gz --> bgz[("build_gz/www/<br/>*.gz")]
@@ -29,7 +29,7 @@ flowchart LR
 
 Key points:
 
-- `bundleStrategy: 'single'` (svelte.config.js) is required — the
+- `bundleStrategy: 'single'` (kit.config.ts) is required — the
   firmware's `control_server.cpp` only serves a single `bundle.js`
     - `index.html` from `/lfs/www/`. Code-splitting per route does not
       work today; see [webui-4wa] notes in `routes/convert/lazy.spec.ts`.

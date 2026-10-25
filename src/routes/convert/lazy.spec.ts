@@ -1,6 +1,6 @@
 /**
  * The /convert route ships in the same bundle as the home page (the
- * firmware's "single bundle" constraint, see svelte.config.js). Real lazy
+ * firmware's "single bundle" constraint, see kit.config.ts). Real lazy
  * loading would require splitting bundles, which would in turn require a
  * firmware change to serve arbitrary chunk files. Until that happens, the
  * best we can do is guarantee the *runtime* cost of /convert is deferred:

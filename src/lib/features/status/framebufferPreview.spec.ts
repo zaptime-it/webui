@@ -21,7 +21,7 @@ describe('framebufferBitToLuma', () => {
 
 describe('FramebufferPreview component', () => {
 	test('falls back to status text before binary preview frames arrive', () => {
-		expect(src).toContain("import { statusStore } from '$lib/stores/status.svelte'");
+		expect(src).toContain("import { statusStore } from '#lib/stores/status.svelte.js'");
 		expect(src).toContain('const statusPanelTexts = $derived(statusStore.data?.data ?? [])');
 		expect(src).toContain('drawStatusFallback(');
 		expect(src).toContain("statusPanelTexts[i] ?? ''");

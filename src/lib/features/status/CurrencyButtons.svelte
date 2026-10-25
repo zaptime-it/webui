@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { settingsStore } from '$lib/stores/settings.svelte';
-	import { statusStore } from '$lib/stores/status.svelte';
-	import { DataSourceType } from '$lib/types/settings';
-	import { showCurrency } from '$lib/api/client';
+	import { settingsStore } from '#lib/stores/settings.svelte.js';
+	import { statusStore } from '#lib/stores/status.svelte.js';
+	import { DataSourceType } from '#lib/types/settings.js';
+	import { showCurrency } from '#lib/api/client.js';
 
 	const settings = $derived(settingsStore.data);
 	const status = $derived(statusStore.data);

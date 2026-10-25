@@ -126,7 +126,7 @@ SCHEMA_PREAMBLE = """\
 /**
  * Per-field Valibot schemas mirroring kFields. Numeric fields carry their
  * min/max bounds; strings/booleans are primitive validators. Compose into
- * the API settings schema (see $lib/api/schemas).
+ * the API settings schema (see #lib/api/schemas).
  *
  * kField keys are flat NVS prefs keys. The HTTP /api/settings JSON
  * reshapes a few of them — `actCurrencies` ships as string[], the

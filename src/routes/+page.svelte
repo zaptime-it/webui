@@ -1,11 +1,11 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
-	import Control from '$lib/features/control/Control.svelte';
-	import Status from '$lib/features/status/Status.svelte';
-	import SettingsPanel from '$lib/features/settings/SettingsPanel.svelte';
-	import { settingsStore } from '$lib/stores/settings.svelte';
-	import { statusStore } from '$lib/stores/status.svelte';
-	import { activeSection, type SectionId } from '$lib/stores/activeSection.svelte';
+	import * as m from '#lib/paraglide/messages.js';
+	import Control from '#lib/features/control/Control.svelte';
+	import Status from '#lib/features/status/Status.svelte';
+	import SettingsPanel from '#lib/features/settings/SettingsPanel.svelte';
+	import { settingsStore } from '#lib/stores/settings.svelte.js';
+	import { statusStore } from '#lib/stores/status.svelte.js';
+	import { activeSection, type SectionId } from '#lib/stores/activeSection.svelte.js';
 
 	const WEB_FLASHER_URL = 'https://web-flasher-v4.btclock.dev/';
 

@@ -1,7 +1,7 @@
 /**
  * Settings types for the BTClock device.
  *
- * `Settings` is inferred from `settingsSchema` in `$lib/api/schemas` —
+ * `Settings` is inferred from `settingsSchema` in `#lib/api/schemas.js` —
  * that schema is the single source of truth for both the runtime
  * Valibot validation and the static TS type. To add a field, edit the
  * schema; the type follows automatically.
@@ -16,7 +16,7 @@
  */
 
 import type { InferOutput } from 'valibot';
-import type { dndSettingsSchema, screenSchema, settingsSchema } from '$lib/api/schemas';
+import type { dndSettingsSchema, screenSchema, settingsSchema } from '#lib/api/schemas.js';
 
 export enum DataSourceType {
 	BTCLOCK_SOURCE = 0,

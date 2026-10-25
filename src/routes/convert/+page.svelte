@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Converter from '$lib/features/convert/Converter.svelte';
+	import Converter from '#lib/features/convert/Converter.svelte';
 </script>
 
 <svelte:head>

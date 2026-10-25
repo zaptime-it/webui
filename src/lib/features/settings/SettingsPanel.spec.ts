@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import SettingsPanel from './SettingsPanel.svelte';
-import { setLocale as paraglideSetLocale } from '$lib/paraglide/runtime';
+import { setLocale as paraglideSetLocale } from '#lib/paraglide/runtime.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 

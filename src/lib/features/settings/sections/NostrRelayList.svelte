@@ -1,7 +1,11 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
-	import { isValidNostrRelayUrl, isValidNostrRelay, fetchNostrRelayInfo } from '$lib/util/nostr';
-	import { toast } from '$lib/stores/toast.svelte';
+	import * as m from '#lib/paraglide/messages.js';
+	import {
+		isValidNostrRelayUrl,
+		isValidNostrRelay,
+		fetchNostrRelayInfo
+	} from '#lib/util/nostr.js';
+	import { toast } from '#lib/stores/toast.svelte.js';
 
 	interface Props {
 		relays: string[];

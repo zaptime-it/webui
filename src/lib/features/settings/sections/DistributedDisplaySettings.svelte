@@ -1,9 +1,9 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
-	import CollapseCard from '$lib/ui/CollapseCard.svelte';
-	import NumberField from '$lib/ui/NumberField.svelte';
-	import SelectField from '$lib/ui/SelectField.svelte';
-	import { settingsStore } from '$lib/stores/settings.svelte';
+	import * as m from '#lib/paraglide/messages.js';
+	import CollapseCard from '#lib/ui/CollapseCard.svelte';
+	import NumberField from '#lib/ui/NumberField.svelte';
+	import SelectField from '#lib/ui/SelectField.svelte';
+	import { settingsStore } from '#lib/stores/settings.svelte.js';
 	import DistPeerList from './DistPeerList.svelte';
 
 	interface Props {

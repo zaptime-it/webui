@@ -1,4 +1,4 @@
-import type { Screen } from '$lib/types/settings';
+import type { Screen } from '#lib/types/settings.js';
 
 /**
  * A national-debt screen: one catalogue entry per country/region. The

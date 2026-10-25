@@ -19,7 +19,9 @@ const src = readFileSync(join(here, 'SystemInfo.svelte'), 'utf8');
 
 describe('SystemInfo: fw-too-old banner', () => {
 	test('imports MIN_FIRMWARE from the version util (single source of truth)', () => {
-		expect(src).toMatch(/import\s+\{[^}]*MIN_FIRMWARE[^}]*\}\s+from\s+'\$lib\/util\/version'/);
+		expect(src).toMatch(
+			/import\s+\{[^}]*MIN_FIRMWARE[^}]*\}\s+from\s+'#lib\/util\/version\.js'/
+		);
 	});
 
 	test('uses semver-aware compareVersions, not raw equality', () => {

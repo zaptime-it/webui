@@ -1,9 +1,9 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
+	import * as m from '#lib/paraglide/messages.js';
 	import { dndzone } from 'svelte-dnd-action';
-	import { screenRotationValidation } from '$lib/stores/screenRotationValidation.svelte';
-	import type { Screen } from '$lib/types/settings';
-	import { isDebtScreen } from '$lib/util/screens';
+	import { screenRotationValidation } from '#lib/stores/screenRotationValidation.svelte.js';
+	import type { Screen } from '#lib/types/settings.js';
+	import { isDebtScreen } from '#lib/util/screens.js';
 
 	interface Props {
 		screens: Screen[];

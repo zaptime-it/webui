@@ -11,10 +11,10 @@
  *    unset/empty password fields out of the PATCH body (see patchSettings).
  */
 
-import { PUBLIC_BASE_URL } from '$lib/config';
-import { parseSettings, parseStatus } from '$lib/api/schemas';
-import type { Settings } from '$lib/types/settings';
-import type { LedStatus, Status } from '$lib/types/status';
+import { PUBLIC_BASE_URL } from '#lib/config.js';
+import { parseSettings, parseStatus } from '#lib/api/schemas.js';
+import type { Settings } from '#lib/types/settings.js';
+import type { LedStatus, Status } from '#lib/types/status.js';
 
 const url = (path: string) => `${PUBLIC_BASE_URL}${path}`;
 

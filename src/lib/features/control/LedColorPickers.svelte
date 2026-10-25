@@ -1,7 +1,7 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
-	import { statusStore } from '$lib/stores/status.svelte';
-	import { lightsSet, lightsOff } from '$lib/api/client';
+	import * as m from '#lib/paraglide/messages.js';
+	import { statusStore } from '#lib/stores/status.svelte.js';
+	import { lightsSet, lightsOff } from '#lib/api/client.js';
 
 	let ledStatus = $state<{ hex: string }[]>([]);
 	let keepLedsSameColor = $state(false);

@@ -1,9 +1,9 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages';
-	import { settingsStore } from '$lib/stores/settings.svelte';
-	import { statusStore } from '$lib/stores/status.svelte';
-	import { uploadFirmware, uploadWebUi } from '$lib/api/client';
-	import { getFirmwareBinaryName, getWebUiBinaryName } from '$lib/util/version';
+	import * as m from '#lib/paraglide/messages.js';
+	import { settingsStore } from '#lib/stores/settings.svelte.js';
+	import { statusStore } from '#lib/stores/status.svelte.js';
+	import { uploadFirmware, uploadWebUi } from '#lib/api/client.js';
+	import { getFirmwareBinaryName, getWebUiBinaryName } from '#lib/util/version.js';
 
 	const settings = $derived(settingsStore.data);
 	const status = $derived(statusStore.data);
