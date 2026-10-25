@@ -5,6 +5,7 @@ overrides:
   form-data: '>=4.0.5'
 
 allowBuilds:
+  '@scarf/scarf': false
   '@tailwindcss/oxide': true
   esbuild: true
   sharp: true

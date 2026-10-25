@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { initMock, settingsJson, statusJson } from '../shared';
 
 test.beforeEach(initMock);
@@ -167,6 +168,27 @@ test('index page has working language selector', async ({ page }) => {
 });
 
 test('api page auto-loads the OpenAPI docs', async ({ page }) => {
+	// Serve Swagger UI from node_modules, not jsdelivr: fetching the 1.5 MB
+	// bundle live under a 5 s expect timeout failed twice on a slow CI
+	// runner. The page loads it with SRI, so the devDependency must be the
+	// exact version in the CDN URL.
+	const pageSource = readFileSync('src/routes/api/+page.svelte', 'utf8');
+	const cdnVersion = pageSource.match(/swagger-ui-dist@([\d.]+)\//)?.[1];
+	const localVersion = (
+		JSON.parse(readFileSync('node_modules/swagger-ui-dist/package.json', 'utf8')) as {
+			version: string;
+		}
+	).version;
+	expect(localVersion, 'pin the swagger-ui-dist devDependency to the CDN version').toBe(
+		cdnVersion
+	);
+	await page.route(`https://cdn.jsdelivr.net/npm/swagger-ui-dist@${cdnVersion}/*`, (route) =>
+		route.fulfill({
+			path: `node_modules/swagger-ui-dist/${new URL(route.request().url()).pathname.split('/').pop()}`,
+			// The tags are crossorigin="anonymous"; SRI needs a CORS response.
+			headers: { 'Access-Control-Allow-Origin': '*' }
+		})
+	);
 	await page.goto('/api');
 	await expect(page.locator('#swagger-ui-container .information-container')).toBeVisible();
 	await expect(page.getByText('BTClock API')).toBeVisible();
