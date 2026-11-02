@@ -109,6 +109,8 @@
 			"convertingValidNpub": "Konverterer gyldig npub til offentlig nøgle",
 			"flDisable": "Deaktivér frontlys",
 			"httpAuthEnabled": "Kræv godkendelse til WebUI",
+			"corsDisabled": "Deaktiver CORS-beskyttelse (kun til udvikling)",
+			"corsDisabledHint": "Lader websider fra andre origins bruge API'et, f.eks. en lokal WebUI-udviklingsserver. Lad den være slået fra ved normal brug.",
 			"httpAuthUser": "WebUI-brugernavn",
 			"httpAuthPass": "WebUI-adgangskode",
 			"httpAuthText": "Beskytter kun WebUI med adgangskode, ikke API-kald.",

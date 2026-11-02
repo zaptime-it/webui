@@ -109,6 +109,8 @@
 			"convertingValidNpub": "جارٍ تحويل npub صالح إلى مفتاح عام",
 			"flDisable": "تعطيل الإضاءة الأمامية",
 			"httpAuthEnabled": "طلب المصادقة لواجهة WebUI",
+			"corsDisabled": "تعطيل حماية CORS (للتطوير فقط)",
+			"corsDisabledHint": "يسمح لصفحات الويب من مصادر أخرى باستخدام واجهة API، مثل خادم تطوير WebUI محلي. اتركه معطلاً في الاستخدام العادي.",
 			"httpAuthUser": "اسم مستخدم WebUI",
 			"httpAuthPass": "كلمة مرور WebUI",
 			"httpAuthText": "يحمي بكلمة مرور واجهة WebUI فقط، وليس استدعاءات API.",

@@ -128,6 +128,13 @@ const {
 	// the generated (required) schemas out and re-declare optional below.
 	debtBigChar: debtBigCharSchema,
 	debtCurrency: debtCurrencySchema,
+	// corsDisabled landed after the initial v4 release; optional so older
+	// builds parse. The password fields are blanked in GET (firmware sends
+	// "" so pre-redaction WebUIs keep parsing) and may disappear entirely
+	// later, so they are optional too.
+	corsDisabled: corsDisabledSchema,
+	httpAuthPass: httpAuthPassSchema,
+	otaPass: otaPassSchema,
 	...kFieldsHttp
 } = settingsFieldSchemas;
 void _nostrZapPubkeys;
@@ -206,6 +213,10 @@ export const settingsSchema = v.looseObject({
 	proxyUser: v.optional(proxyUserSchema),
 	proxyPass: v.optional(proxyPassSchema),
 	proxyBypass: v.optional(proxyBypassSchema),
+
+	corsDisabled: v.optional(corsDisabledSchema),
+	httpAuthPass: v.optional(httpAuthPassSchema),
+	otaPass: v.optional(otaPassSchema),
 
 	// miningPoolUser: the device strips this for pools whose user slot
 	// holds a secret API key (ViaBTC, Foundry) and emits the companion

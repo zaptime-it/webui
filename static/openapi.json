@@ -3,7 +3,7 @@
 	"info": {
 		"title": "BTClock API",
 		"version": "4.0.0",
-		"description": "BTClock HTTP API as implemented by the firmware `src/lib/net/webserver/` module.\nREST routes are under `/api/...`; SSE lives at `/events`; OTA uploads use `/upload/...`.\nThe embedded WebUI may rewrite `/api` to `/` for same-origin routing.\n\n## Validation errors\n\n`PATCH /api/settings` returns `400 Bad Request` with a JSON body\n`{ \"error\": \"<field>:<reason>\" }` when a value fails validation \u2014\nsee the response definition on that endpoint for the full\nvocabulary. The WebUI's `parseSettingsError` helper splits this\ninto `{ field, reason }` so the offending input can be highlighted\nand scrolled into view.\n\n## Auth\n\nWhen the device has `httpAuthEnabled = true`, *every* endpoint on this\nspec requires HTTP Basic auth, including the SSE stream and read-only\nstatus endpoints. When it is false (the factory default), no endpoint\nrequires auth. The auth contract is the same on all routes so it is\nonly called out explicitly here rather than duplicated per-path.\n"
+		"description": "BTClock HTTP API as implemented by the firmware `src/lib/net/webserver/` module.\nREST routes are under `/api/...`; SSE lives at `/events`; OTA uploads use `/upload/...`.\nThe embedded WebUI may rewrite `/api` to `/` for same-origin routing.\n\n## Validation errors\n\n`PATCH /api/settings` returns `400 Bad Request` with a JSON body\n`{ \"error\": \"<field>:<reason>\" }` when a value fails validation \u2014\nsee the response definition on that endpoint for the full\nvocabulary. The WebUI's `parseSettingsError` helper splits this\ninto `{ field, reason }` so the offending input can be highlighted\nand scrolled into view.\n\n## Auth\n\nWhen the device has `httpAuthEnabled = true`, *every* endpoint on this\nspec requires HTTP Basic auth, including the SSE stream and read-only\nstatus endpoints. When it is false (the factory default), no endpoint\nrequires auth. The auth contract is the same on all routes so it is\nonly called out explicitly here rather than duplicated per-path.\n\n## Cross-origin requests\n\nThe WebUI is served by the device itself, so its calls are\nsame-origin. Browser requests from any other origin (an `Origin`\nheader that does not match `Host`, or `Sec-Fetch-Site` other than\n`same-origin`/`none`) get `403 {\"error\":\"cross_origin\"}` and no\nCORS headers. Clients that send neither header (curl, Home\nAssistant, another BTClock) are unaffected. Set `corsDisabled = true`\nto lift the check and send `Access-Control-Allow-Origin: *` again,\ne.g. for a local WebUI dev server pointed at the device.\n"
 	},
 	"servers": [
 		{
@@ -2094,6 +2094,10 @@
 					"httpAuthEnabled": {
 						"type": "boolean"
 					},
+					"corsDisabled": {
+						"type": "boolean",
+						"description": "Lift the cross-origin check and answer with `Access-Control-Allow-Origin: *` (WebUI development only). Default false."
+					},
 					"httpAuthUser": {
 						"type": "string"
 					},
@@ -2182,7 +2186,7 @@
 				}
 			},
 			"SettingsPatch": {
-				"description": "Partial settings document; omit keys you do not want to change. Keys mirror `Settings`\nand `onApiSettingsPatch` in firmware. The two password fields below are write-only;\nGET /api/settings does not return them.\n",
+				"description": "Partial settings document; omit keys you do not want to change. Keys mirror `Settings`\nand `onApiSettingsPatch` in firmware. The password fields (`httpAuthPass`, `otaPass`,\n`proxyPass`) are write-only: GET /api/settings returns them as empty strings, kept only\nso older WebUI builds keep parsing; `httpAuthPassSet` / `otaPassSet` / `proxyPassSet`\nsay whether one is stored.\n",
 				"type": "object",
 				"allOf": [
 					{

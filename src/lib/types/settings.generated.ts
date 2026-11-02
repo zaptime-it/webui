@@ -101,6 +101,16 @@ export const settingsFieldMeta: readonly SettingsFieldMeta[] = [
 		defaultStr: 'ws-staging.btclock.dev'
 	},
 	{
+		key: 'corsDisabled',
+		kind: 'boolean',
+		bootOnly: false,
+		minValue: 0,
+		maxValue: 0,
+		defaultBool: false,
+		defaultInt: 0,
+		defaultStr: ''
+	},
+	{
 		key: 'dataSource',
 		kind: 'number',
 		bootOnly: true,
@@ -1007,6 +1017,7 @@ export const settingsFieldSchemas = {
 	blockFlashColor: v.pipe(v.number(), v.minValue(0), v.maxValue(16777215)),
 	ceDisableSSL: v.boolean(),
 	ceEndpoint: v.string(),
+	corsDisabled: v.boolean(),
 	dataSource: v.pipe(v.number(), v.minValue(0), v.maxValue(3)),
 	debtBigChar: v.boolean(),
 	debtCurrency: v.pipe(v.number(), v.minValue(0), v.maxValue(1)),

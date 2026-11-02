@@ -109,6 +109,8 @@
 			"convertingValidNpub": "Geçerli npub genel anahtara dönüştürülüyor",
 			"flDisable": "Ön ışığı devre dışı bırak",
 			"httpAuthEnabled": "WebUI için kimlik doğrulaması iste",
+			"corsDisabled": "CORS korumasını devre dışı bırak (yalnızca geliştirme)",
+			"corsDisabledHint": "Diğer kaynaklardaki web sayfalarının API'yi kullanmasına izin verir, örneğin yerel bir WebUI geliştirme sunucusu. Normal kullanımda kapalı bırakın.",
 			"httpAuthUser": "WebUI Kullanıcı adı",
 			"httpAuthPass": "WebUI Parolası",
 			"httpAuthText": "Yalnızca WebUI'yi parolayla korur, API çağrılarını değil.",

@@ -24,6 +24,11 @@ it falls back to an empty string — i.e. same-origin requests — which is
 also what a build the firmware serves from LittleFS wants, so leave it
 empty at build time.
 
+The device rejects API calls from other origins unless `corsDisabled` is
+on, so enable it first (Settings → System on the device's own WebUI, or
+`curl -X PATCH -H 'Content-Type: application/json' -d '{"corsDisabled":true}'
+http://<device>/api/settings`). Switch it off again when you're done.
+
 ## Production build
 
 ```bash

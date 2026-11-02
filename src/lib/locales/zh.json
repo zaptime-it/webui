@@ -109,6 +109,8 @@
 			"convertingValidNpub": "正在将有效的 npub 转换为公钥",
 			"flDisable": "禁用前光",
 			"httpAuthEnabled": "要求对 WebUI 进行身份验证",
+			"corsDisabled": "禁用 CORS 保护（仅用于开发）",
+			"corsDisabledHint": "允许其他来源的网页使用 API，例如本地 WebUI 开发服务器。正常使用时请保持关闭。",
 			"httpAuthUser": "WebUI 用户名",
 			"httpAuthPass": "WebUI 密码",
 			"httpAuthText": "仅对 WebUI 进行密码保护，不包括 API 调用。",

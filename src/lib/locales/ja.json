@@ -109,6 +109,8 @@
 			"convertingValidNpub": "有効な npub を公開鍵に変換しています",
 			"flDisable": "フロントライトを無効化",
 			"httpAuthEnabled": "WebUI に認証を要求",
+			"corsDisabled": "CORS 保護を無効化（開発用のみ）",
+			"corsDisabledHint": "他のオリジンのウェブページ（ローカルの WebUI 開発サーバーなど）に API の使用を許可します。通常はオフのままにしてください。",
 			"httpAuthUser": "WebUI ユーザー名",
 			"httpAuthPass": "WebUI パスワード",
 			"httpAuthText": "WebUI のみをパスワードで保護し、API 呼び出しは保護しません。",

@@ -199,6 +199,7 @@ describe('cold-start schema validation', () => {
 			ip: '0.0.0.0',
 			txPower: 80,
 			httpAuthEnabled: false,
+			corsDisabled: false,
 			httpAuthUser: '',
 			httpAuthPass: '',
 			httpAuthPassSet: false,
@@ -248,6 +249,19 @@ describe('cold-start schema validation', () => {
 		expect(s.numScreens).toBe(7);
 		// looseObject should retain unknown forward-compat fields.
 		expect((s as unknown as Record<string, unknown>).somethingTheFirmwareAddedLater).toBe(42);
+	});
+
+	test('getSettings parses firmware without corsDisabled or the password keys', async () => {
+		// Older firmware has no corsDisabled; newer firmware may drop the
+		// blanked httpAuthPass / otaPass (bd btclock_v4-m0w.3 / m0w.5).
+		const body = JSON.parse(validSettingsBody());
+		delete body.corsDisabled;
+		delete body.httpAuthPass;
+		delete body.otaPass;
+		fetchMock.mockResolvedValueOnce(jsonResponse(JSON.stringify(body)));
+		const s = await getSettings();
+		expect(s.corsDisabled).toBeUndefined();
+		expect(s.httpAuthPass).toBeUndefined();
 	});
 
 	test('getSettings throws on schema violations', async () => {

@@ -72,6 +72,8 @@
 			"httpAuthUser": "WebUI-gebruikersnaam",
 			"httpAuthPass": "WebUI-wachtwoord",
 			"httpAuthText": "Beveiligd enkel WebUI, niet de API.",
+			"corsDisabled": "CORS-bescherming uitschakelen (alleen voor development)",
+			"corsDisabledHint": "Laat webpagina's van andere origins de API gebruiken, bijvoorbeeld een lokale WebUI-devserver. Laat dit normaal uit.",
 			"otaPass": "OTA-update-wachtwoord",
 			"otaPassHelp": "Laat leeg om OTA zonder wachtwoord toe te staan.",
 			"passwordSetLeaveBlank": "Wachtwoord is ingesteld. Laat leeg om het ongewijzigd te laten.",

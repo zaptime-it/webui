@@ -109,6 +109,8 @@
 			"convertingValidNpub": "Převádění platného npub na veřejný klíč",
 			"flDisable": "Zakázat přední podsvícení",
 			"httpAuthEnabled": "Vyžadovat ověření pro WebUI",
+			"corsDisabled": "Vypnout ochranu CORS (pouze pro vývoj)",
+			"corsDisabledHint": "Umožní webovým stránkám z jiných originů používat API, např. místnímu vývojovému serveru WebUI. Při běžném používání nechte vypnuté.",
 			"httpAuthUser": "Uživatelské jméno WebUI",
 			"httpAuthPass": "Heslo WebUI",
 			"httpAuthText": "Chrání heslem pouze WebUI, nikoli volání API.",

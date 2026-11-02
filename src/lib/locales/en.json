@@ -113,6 +113,8 @@
 			"convertingValidNpub": "Converting valid npub to pubkey",
 			"flDisable": "Disable frontlight",
 			"httpAuthEnabled": "Require authentication for WebUI",
+			"corsDisabled": "Disable CORS protection (development only)",
+			"corsDisabledHint": "Lets web pages on other origins use the API, e.g. a local WebUI dev server. Leave off in normal use.",
 			"httpAuthUser": "WebUI Username",
 			"httpAuthPass": "WebUI Password",
 			"httpAuthText": "Only password-protects WebUI, not API-calls.",

@@ -109,6 +109,8 @@
 			"convertingValidNpub": "Conversione di npub valido in chiave pubblica",
 			"flDisable": "Disabilita la luce frontale",
 			"httpAuthEnabled": "Richiedi l'autenticazione per la WebUI",
+			"corsDisabled": "Disattiva la protezione CORS (solo sviluppo)",
+			"corsDisabledHint": "Consente alle pagine web di altre origini di usare l'API, ad es. un server di sviluppo locale della WebUI. Lascialo disattivato nell'uso normale.",
 			"httpAuthUser": "Nome utente WebUI",
 			"httpAuthPass": "Password WebUI",
 			"httpAuthText": "Protegge con password solo la WebUI, non le chiamate API.",

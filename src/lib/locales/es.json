@@ -70,6 +70,8 @@
 			"httpAuthUser": "Nombre de usuario WebUI",
 			"httpAuthPass": "Contraseña WebUI",
 			"httpAuthText": "Solo la WebUI está protegida con contraseña, no las llamadas API.",
+			"corsDisabled": "Desactivar la protección CORS (solo para desarrollo)",
+			"corsDisabledHint": "Permite que páginas web de otros orígenes usen la API, p. ej. un servidor de desarrollo local de la WebUI. Déjalo desactivado en uso normal.",
 			"otaPass": "Contraseña de actualización OTA",
 			"otaPassHelp": "Déjalo en blanco para permitir OTA sin contraseña.",
 			"passwordSetLeaveBlank": "La contraseña está configurada. Déjalo en blanco para mantenerla.",

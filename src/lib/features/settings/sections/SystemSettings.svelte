@@ -158,6 +158,12 @@
 			label="{m['section.settings.httpAuthEnabled']()} ({m['restartRequired']()})"
 		/>
 		<SwitchField
+			id="corsDisabled"
+			bind:checked={data.corsDisabled}
+			label={m['section.settings.corsDisabled']()}
+			hint={m['section.settings.corsDisabledHint']()}
+		/>
+		<SwitchField
 			id="inverseButtons"
 			bind:checked={data.inverseButtons}
 			label={m['section.settings.inverseButtons']()}
