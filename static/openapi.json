@@ -142,6 +142,22 @@
 							}
 						}
 					},
+					"507": {
+						"description": "Validated, but NVS rejected a write (partition full). Writes\nbefore the failing one stay; the rest of the body is skipped and\nno live-apply hook runs for this request.\n",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"error": {
+											"type": "string",
+											"example": "nvs_write"
+										}
+									}
+								}
+							}
+						}
+					},
 					"401": {
 						"description": "Authentication required"
 					}
