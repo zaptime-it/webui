@@ -157,12 +157,17 @@
 			bind:checked={data.httpAuthEnabled}
 			label="{m['section.settings.httpAuthEnabled']()} ({m['restartRequired']()})"
 		/>
-		<SwitchField
-			id="corsDisabled"
-			bind:checked={data.corsDisabled}
-			label={m['section.settings.corsDisabled']()}
-			hint={m['section.settings.corsDisabledHint']()}
-		/>
+		<!-- Firmware before corsDisabled lacks the key; an unconditional
+		     bind:checked seeded `false` into the store and marked the form
+		     dirty on load. -->
+		{#if 'corsDisabled' in data}
+			<SwitchField
+				id="corsDisabled"
+				bind:checked={data.corsDisabled}
+				label={m['section.settings.corsDisabled']()}
+				hint={m['section.settings.corsDisabledHint']()}
+			/>
+		{/if}
 		<SwitchField
 			id="inverseButtons"
 			bind:checked={data.inverseButtons}
