@@ -103,7 +103,9 @@ paths:
         '200':
           description: |
             Settings accepted. Body is empty when no boot-only fields were
-            touched, otherwise `{ "rebootRequired": true }`.
+            touched, otherwise `{ "rebootRequired": true }`. It is also
+            `true` when the device was too busy to apply a change live: the
+            change is saved and applies after a reboot.
           content:
             application/json:
               schema:
@@ -129,6 +131,17 @@ paths:
                   error:
                     type: string
                     example: fontName:unknown
+        '507':
+          description: |
+            Validated, but NVS rejected a write (partition full). Writes
+            before the failing one stay; the rest of the body is skipped and
+            no live-apply hook runs for this request.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error: { type: string, example: nvs_write }
         '401':
           description: Authentication required
   '/api/wifi_set_tx_power':
@@ -160,6 +173,7 @@ paths:
       security: [{ basicAuth: [] }]
       responses:
         '200': { description: successful operation }
+        '503': { description: Device busy (command queue full); the action did not run }
   '/api/restart_datasources':
     post:
       tags: [datasources]
@@ -167,6 +181,7 @@ paths:
       security: [{ basicAuth: [] }]
       responses:
         '200': { description: successful operation }
+        '503': { description: Device busy (command queue full); the action did not run }
   '/api/action/pause':
     post:
       tags: [timer]
@@ -174,6 +189,7 @@ paths:
       security: [{ basicAuth: [] }]
       responses:
         '200': { description: successful operation }
+        '503': { description: Device busy (command queue full); the action did not run }
   '/api/action/timer_restart':
     post:
       tags: [timer]
@@ -181,6 +197,7 @@ paths:
       security: [{ basicAuth: [] }]
       responses:
         '200': { description: successful operation }
+        '503': { description: Device busy (command queue full); the action did not run }
   '/api/show/screen':
     post:
       tags: [screens]
@@ -202,6 +219,7 @@ paths:
                   description: Screen index (api id from `settings.screens[].id`)
       responses:
         '200': { description: successful operation }
+        '503': { description: Device busy (command queue full); the action did not run }
   '/api/show/text':
     post:
       tags: [screens]
@@ -222,6 +240,7 @@ paths:
                 t: { type: string }
       responses:
         '200': { description: successful operation }
+        '503': { description: Device busy (command queue full); the action did not run }
   '/api/show/currency':
     post:
       tags: [screens]
@@ -243,6 +262,7 @@ paths:
       responses:
         '200': { description: successful operation }
         '404': { description: Currency not in active list }
+        '503': { description: Device busy (command queue full); the action did not run }
   '/api/screen/next':
     post:
       tags: [screens]
@@ -250,6 +270,7 @@ paths:
       security: [{ basicAuth: [] }]
       responses:
         '200': { description: successful operation }
+        '503': { description: Device busy (command queue full); the action did not run }
   '/api/screen/previous':
     post:
       tags: [screens]
@@ -257,6 +278,7 @@ paths:
       security: [{ basicAuth: [] }]
       responses:
         '200': { description: successful operation }
+        '503': { description: Device busy (command queue full); the action did not run }
   '/api/show/custom':
     post:
       tags: [screens]
@@ -291,6 +313,7 @@ paths:
                 - { '$ref': '#/components/schemas/CustomTextRequest' }
       responses:
         '200': { description: successful operation }
+        '503': { description: Device busy (command queue full); the action did not run }
   '/api/full_refresh':
     post:
       tags: [system]
@@ -298,6 +321,7 @@ paths:
       security: [{ basicAuth: [] }]
       responses:
         '200': { description: successful operation }
+        '503': { description: Device busy (command queue full); the action did not run }
   '/api/lights':
     get:
       tags: [lights]
@@ -413,6 +437,7 @@ paths:
       security: [{ basicAuth: [] }]
       responses:
         '200': { description: successful operation }
+        '503': { description: Device busy (command queue full); the action did not run }
   '/api/restart':
     post:
       tags: [system]
@@ -421,6 +446,7 @@ paths:
       security: [{ basicAuth: [] }]
       responses:
         '200': { description: successful operation }
+        '503': { description: Device busy (command queue full); the action did not run }
   '/api/dnd/status':
     get:
       tags: [dnd]

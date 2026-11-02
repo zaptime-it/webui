@@ -110,7 +110,7 @@
 				},
 				"responses": {
 					"200": {
-						"description": "Settings accepted. Body is empty when no boot-only fields were\ntouched, otherwise `{ \"rebootRequired\": true }`.\n",
+						"description": "Settings accepted. Body is empty when no boot-only fields were\ntouched, otherwise `{ \"rebootRequired\": true }`. It is also\n`true` when the device was too busy to apply a change live: the\nchange is saved and applies after a reboot.\n",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -219,6 +219,9 @@
 				"responses": {
 					"200": {
 						"description": "successful operation"
+					},
+					"503": {
+						"description": "Device busy (command queue full); the action did not run"
 					}
 				}
 			}
@@ -235,6 +238,9 @@
 				"responses": {
 					"200": {
 						"description": "successful operation"
+					},
+					"503": {
+						"description": "Device busy (command queue full); the action did not run"
 					}
 				}
 			}
@@ -251,6 +257,9 @@
 				"responses": {
 					"200": {
 						"description": "successful operation"
+					},
+					"503": {
+						"description": "Device busy (command queue full); the action did not run"
 					}
 				}
 			}
@@ -267,6 +276,9 @@
 				"responses": {
 					"200": {
 						"description": "successful operation"
+					},
+					"503": {
+						"description": "Device busy (command queue full); the action did not run"
 					}
 				}
 			}
@@ -301,6 +313,9 @@
 				"responses": {
 					"200": {
 						"description": "successful operation"
+					},
+					"503": {
+						"description": "Device busy (command queue full); the action did not run"
 					}
 				}
 			}
@@ -334,6 +349,9 @@
 				"responses": {
 					"200": {
 						"description": "successful operation"
+					},
+					"503": {
+						"description": "Device busy (command queue full); the action did not run"
 					}
 				}
 			}
@@ -370,6 +388,9 @@
 					},
 					"404": {
 						"description": "Currency not in active list"
+					},
+					"503": {
+						"description": "Device busy (command queue full); the action did not run"
 					}
 				}
 			}
@@ -386,6 +407,9 @@
 				"responses": {
 					"200": {
 						"description": "successful operation"
+					},
+					"503": {
+						"description": "Device busy (command queue full); the action did not run"
 					}
 				}
 			}
@@ -402,6 +426,9 @@
 				"responses": {
 					"200": {
 						"description": "successful operation"
+					},
+					"503": {
+						"description": "Device busy (command queue full); the action did not run"
 					}
 				}
 			}
@@ -436,6 +463,9 @@
 				"responses": {
 					"200": {
 						"description": "successful operation"
+					},
+					"503": {
+						"description": "Device busy (command queue full); the action did not run"
 					}
 				}
 			}
@@ -452,6 +482,9 @@
 				"responses": {
 					"200": {
 						"description": "successful operation"
+					},
+					"503": {
+						"description": "Device busy (command queue full); the action did not run"
 					}
 				}
 			}
@@ -653,6 +686,9 @@
 				"responses": {
 					"200": {
 						"description": "successful operation"
+					},
+					"503": {
+						"description": "Device busy (command queue full); the action did not run"
 					}
 				}
 			}
@@ -670,6 +706,9 @@
 				"responses": {
 					"200": {
 						"description": "successful operation"
+					},
+					"503": {
+						"description": "Device busy (command queue full); the action did not run"
 					}
 				}
 			}
