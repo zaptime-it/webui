@@ -1528,3 +1528,21 @@ components:
             deliberately wider than the `digitFontPx` setting (80..220).
             Only meaningful on this wrapper form; the bare-array body has no
             equivalent.
+        screenChange:
+          type: boolean
+          default: true
+          description: >
+            `false` marks a content update: the device repaints only the
+            cells that changed, while the layout holds (custom content already
+            showing at the same `digitPx`). Absent or `true`, every panel
+            repaints, the behaviour of every earlier body. A distributed-display
+            master sends `false` with each slice unless the frame was a screen
+            change, so a price tick on a wall repaints only its changed digits.
+        fullRefresh:
+          type: boolean
+          default: false
+          description: >
+            `true` asks for a full EPD refresh of every panel, as
+            `/api/full_refresh` does. A distributed-display master sends it when
+            its own frame refreshed fully, so the wall clears ghosting
+            together.

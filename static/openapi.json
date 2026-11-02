@@ -2388,6 +2388,16 @@
 						"minimum": 20,
 						"maximum": 220,
 						"description": "Optional render-size override, in pixels, for cells of one or two codepoints. Raises the fit ceiling those cells are sized against, replacing the built-in 120 px (single glyph) and 90 px (two glyphs) caps; a glyph that still would not fit the panel shrinks rather than clipping. Cells of three or more codepoints ignore it, as do the `mdi:` icon and split-text (`A/B`) paths. Omitted, `0`, or any value outside 20..220 means auto-size \u2014 the firmware falls back to codepoint-length based sizing. Out-of-range and non-numeric values are silently ignored and do NOT fail the request. Note this range is deliberately wider than the `digitFontPx` setting (80..220). Only meaningful on this wrapper form; the bare-array body has no equivalent.\n"
+					},
+					"screenChange": {
+						"type": "boolean",
+						"default": true,
+						"description": "`false` marks a content update: the device repaints only the cells that changed, while the layout holds (custom content already showing at the same `digitPx`). Absent or `true`, every panel repaints, the behaviour of every earlier body. A distributed-display master sends `false` with each slice unless the frame was a screen change, so a price tick on a wall repaints only its changed digits.\n"
+					},
+					"fullRefresh": {
+						"type": "boolean",
+						"default": false,
+						"description": "`true` asks for a full EPD refresh of every panel, as `/api/full_refresh` does. A distributed-display master sends it when its own frame refreshed fully, so the wall clears ghosting together.\n"
 					}
 				}
 			}
