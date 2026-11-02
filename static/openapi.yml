@@ -1125,6 +1125,32 @@ components:
                 Uptime in seconds the previous session reached (10 s
                 resolution). Null after a power-on reset, when the RTC
                 memory holding it is lost.
+        otaPartition: { type: string, description: Running app slot (app0 / app1). }
+        otaState:
+          type: string
+          enum: [valid, pendingVerify, new, invalid, aborted, undefined]
+          description: |
+            Rollback state of the running image. `pendingVerify`: a fresh
+            update on trial, which a reset before it is confirmed (about a
+            minute after the first render, or on a requested restart)
+            undoes. `new`: updated, but the bootloader cannot roll back.
+            `undefined`: flashed over USB.
+        bootloader:
+          type: object
+          description: |
+            The second-stage bootloader, which only changes with a USB
+            flash, so a device updated over the air keeps the one it was
+            last flashed with. Rollback needs version 2 or later.
+          properties:
+            version:
+              type: [integer, 'null']
+              description: |
+                Feature level; 2 adds app rollback. Null for bootloaders
+                built before IDF v5.2.
+            idf:
+              type: [string, 'null']
+              description: ESP-IDF version the bootloader was built with.
+            rollback: { type: boolean }
     DiagHeapPool:
       type: object
       description: One allocator-capability pool's live `multi_heap_info_t`.
