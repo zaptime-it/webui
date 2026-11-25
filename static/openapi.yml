@@ -69,8 +69,11 @@ paths:
       tags: [settings]
       summary: Get current settings
       description: |
-        Returns the full settings document. Password fields are NEVER included in the response;
-        instead, `httpAuthPassSet` and `otaPassSet` booleans indicate whether one is currently stored.
+        Returns the full settings document. Stored passwords are never returned:
+        `httpAuthPass`, `otaPass` and `proxyPass` are always empty strings, and the
+        `httpAuthPassSet`, `otaPassSet` and `proxyPassSet` booleans indicate whether one is
+        currently stored. A client that PATCHes a GET document back must drop those three
+        keys, since an empty string clears the stored password.
       security: [{ basicAuth: [] }]
       responses:
         '200':
@@ -225,19 +228,28 @@ paths:
       tags: [screens]
       summary: Show one character per display (legacy text mode)
       description: |
-        POST body carries text as JSON: `{ "t": "HELLO" }`.
-        Text is uppercased and split one character per panel on the device.
-        Legacy query/rewritten forms are still accepted for compatibility.
+        POST body carries text as JSON: `{ "t": "HELLO" }` or `{ "text": "HELLO" }`
+        (`t` wins when both are present). Without a body the legacy `?t=` query
+        is used instead; with a body the query is ignored.
+        Case is kept as sent; each UTF-8 character goes to one panel, and
+        characters past the last panel are dropped. Empty text (`""`, a body
+        without `t`/`text`, or no body and no `?t=`) blanks every panel.
       security: [{ basicAuth: [] }]
+      parameters:
+        - name: t
+          in: query
+          required: false
+          description: Legacy form of the text; read only when the request has no body.
+          schema: { type: string }
       requestBody:
-        required: true
+        required: false
         content:
           application/json:
             schema:
               type: object
-              required: [t]
               properties:
-                t: { type: string }
+                t: { type: string, example: HELLO }
+                text: { type: string, description: 'Alias of `t`, used when `t` is absent.' }
       responses:
         '200': { description: successful operation }
         '503': { description: Device busy (command queue full); the action did not run }
@@ -346,7 +358,7 @@ paths:
             schema: { '$ref': '#/components/schemas/ArrayOfLedsInput' }
       responses:
         '200': { description: successful operation }
-        '400': { description: Invalid colors, wrong LED count, or malformed JSON }
+        '400': { description: 'Invalid colors, wrong LED count, or malformed JSON' }
   '/api/lights/color':
     post:
       tags: [lights]
@@ -499,6 +511,11 @@ paths:
         body, e.g. `curl --data-binary @btclock_v4.bin -H 'Content-Type:
         application/octet-stream'`. `Content-Length` is required. Available
         when OTA is enabled (`otaEnabled`).
+
+        Once streaming has started, a failed upload (400 or 500) also
+        reboots: the error response goes out first, then the device restarts
+        onto its current image ~1.5 s later, since the data sources were
+        stopped for the flash.
       security: [{ basicAuth: [] }]
       parameters:
         - name: sha256
@@ -521,15 +538,24 @@ paths:
                 properties:
                   result: { type: string, example: ok }
                   bytes: { type: integer, example: 1749600 }
-        '400': { description: '`{"error":"sha256 mismatch"}`' }
+        '400':
+          {
+            description: '`{"error":"sha256 mismatch"}`; the device then reboots onto its current image.'
+          }
         '401': { description: Authentication required }
         '403': { description: 'OTA disabled — `{"error":"ota_disabled"}`' }
-        '411': { description: 'Missing Content-Length — `{"error":"content-length required"}`' }
+        '411':
+          { description: 'Missing or zero Content-Length — `{"error":"content-length required"}`' }
         '413':
           {
             description: 'Image larger than the OTA partition — `{"error":"oversize","max":<bytes>}`'
           }
-        '500': { description: Flash write failed or upload truncated }
+        '500':
+          description: |
+            Flash write failed or upload truncated. Plain-text body with the
+            ESP-IDF error name; the device then reboots onto its current
+            image. A board without an OTA partition answers
+            `no ota partition` before reading the body and does not reboot.
         '503':
           { description: 'Another update is in progress — `{"msg":"Update already in progress"}`' }
   '/upload/webui':
@@ -543,7 +569,9 @@ paths:
         send the file as the body, e.g. `curl --data-binary @storage.bin
         -H 'Content-Type: application/octet-stream'`. Replaces the whole
         filesystem (including the cached pool logos, which are re-fetched).
-        Available when OTA is enabled (`otaEnabled`).
+        A non-zero `Content-Length` is required; without one the request is
+        refused before the partition is touched. Available when OTA is
+        enabled (`otaEnabled`). Error responses do not reboot the device.
       security: [{ basicAuth: [] }]
       requestBody:
         required: true
@@ -562,11 +590,17 @@ paths:
                   bytes: { type: integer, example: 839680 }
         '401': { description: Authentication required }
         '403': { description: 'OTA disabled — `{"error":"ota_disabled"}`' }
+        '411':
+          { description: 'Missing or zero Content-Length — `{"error":"content-length required"}`' }
         '413':
           {
             description: 'Image larger than the storage partition — `{"error":"oversize","max":<bytes>}`'
           }
-        '500': { description: Storage partition missing, flash write failed, or upload truncated }
+        '500':
+          description: |
+            Storage partition missing, flash write failed, or upload truncated.
+            Plain-text body: `storage partition not found`, `truncated upload`,
+            or the ESP-IDF error name.
   '/api/frontlight/on':
     post:
       tags: [frontlight]
@@ -777,8 +811,15 @@ paths:
       summary: WebSocket framebuffer-preview stream
       description: |
         WebSocket endpoint (HTTP GET upgrade) that mirrors the EPD panel
-        framebuffers to the WebUI live preview. Auth is the same Basic-auth
-        gate as the REST routes. After the upgrade the firmware sends:
+        framebuffers to the WebUI live preview. The upgrade request goes
+        through the same Basic-auth gate and cross-origin check as the REST
+        routes before the handshake is answered; when one fails, the device
+        sends the 401 or 403 instead of the 101 and closes the socket.
+
+        The client toggles streaming with a text frame `start` / `stop` (or
+        `{"action":"start"}` / `{"action":"stop"}`); other frames are
+        ignored, and a frame longer than 128 bytes closes the socket. The
+        firmware sends:
 
         - a text frame `{"streaming":true}` / `{"streaming":false}` ack
           whenever the client toggles streaming, and
@@ -789,7 +830,15 @@ paths:
       security: [{ basicAuth: [] }]
       responses:
         '101': { description: Switching Protocols — WebSocket established }
-        '401': { description: Authentication required }
+        '400':
+          {
+            description: 'Plain GET without a WebSocket upgrade — plain-text `websocket upgrade required`'
+          }
+        '401': { description: 'Authentication required — `{"error":"unauthorized"}`' }
+        '403':
+          {
+            description: 'Cross-origin browser request — `{"error":"cross_origin"}` (see Cross-origin requests above)'
+          }
   '/api/factory_reset':
     post:
       tags: [system]
@@ -1036,7 +1085,7 @@ components:
           type: object
           description: Present when the board has frontlight hardware.
           properties:
-            on:
+            'on':
               type: boolean
               description: True when at least one channel is non-zero.
             duties:
@@ -1050,8 +1099,12 @@ components:
               type: integer
               description: User's "on" brightness preference (`flMaxBrightness`).
         lightLevel:
-          type: integer
-          description: Present when ambient light sensor is available.
+          type: number
+          description: |
+            Ambient light in lux, rounded to one decimal. Present when the
+            light sensor was detected at boot. Reads -1 before the first
+            reading and after five failed reads in a row (the sensor is
+            re-initialised every 30 s until it answers again).
     SystemStatus:
       type: object
       properties:
@@ -1207,9 +1260,11 @@ components:
         Full document returned by `GET /api/settings`. Exact optional fields depend on firmware
         build (e.g. `hasFrontlight`, `gitRev`). Matches the WebUI `Settings` TypeScript type.
 
-        Passwords are NEVER returned. The `httpAuthPassSet` and `otaPassSet` booleans indicate
-        whether one is currently stored; to change them, PATCH the corresponding write-only
-        keys (`httpAuthPass`, `otaPass`) on `/api/settings`.
+        Stored passwords are never returned: `httpAuthPass`, `otaPass` and `proxyPass` come back
+        as empty strings, kept so older WebUI builds keep parsing. The `httpAuthPassSet`,
+        `otaPassSet` and `proxyPassSet` booleans indicate whether one is currently stored; to
+        change them, PATCH the corresponding write-only keys (`httpAuthPass`, `otaPass`,
+        `proxyPass`) on `/api/settings`.
       properties:
         numScreens: { type: integer }
         invertedColor: { type: boolean }
