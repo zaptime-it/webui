@@ -1,8 +1,8 @@
 diff --git a/src/exports/vite/build/index.js b/src/exports/vite/build/index.js
-index 921c8989831308362ff2d566c693b24e799cabbf..3159a6a4c05fe49f214d7db54bf60c503eb12cbf 100644
+index 6d1eb88..b120335 100644
 --- a/src/exports/vite/build/index.js
 +++ b/src/exports/vite/build/index.js
-@@ -242,7 +242,7 @@ export function plugin_compile(
+@@ -240,7 +240,7 @@ export function plugin_compile(
  						rolldownOptions: {
  							output: {
  								name: `${global_name}.app`,
@@ -11,7 +11,7 @@ index 921c8989831308362ff2d566c693b24e799cabbf..3159a6a4c05fe49f214d7db54bf60c50
  								sourcemapIgnoreList
  							},
  							preserveEntrySignatures: 'strict',
-@@ -309,7 +309,7 @@ export function plugin_compile(
+@@ -308,7 +308,7 @@ export function plugin_compile(
  									input: inline ? client_input['bundle'] : client_input,
  									output: {
  										format: inline ? 'iife' : 'esm',
@@ -20,7 +20,7 @@ index 921c8989831308362ff2d566c693b24e799cabbf..3159a6a4c05fe49f214d7db54bf60c50
  										chunkFileNames: (/** @type {Rolldown.PreRenderedChunk} */ chunk_info) => {
  											// The manifest data chunk gets a fixed (non-hashed) filename so
  											// that importers' content hashes are stable regardless of the
-@@ -317,7 +317,7 @@ export function plugin_compile(
+@@ -316,7 +316,7 @@ export function plugin_compile(
  											if (chunk_info.name === 'sveltekit-manifest') {
  												return `${kit.appDir}/manifest.js`;
  											}

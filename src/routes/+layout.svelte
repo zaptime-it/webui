@@ -48,8 +48,10 @@
 					<a
 						class="btn btn-ghost text-xl navbar-brand hidden md:inline-flex"
 						href="/"
-						dir="ltr">₿TClock</a
+						dir="ltr"
 					>
+						₿TClock
+					</a>
 					{#if isHome}
 						<nav
 							class="section-tabs tabs tabs-boxed tabs-xs md:hidden"
@@ -93,9 +95,9 @@
 							<a href="/" class:menu-active={page.url.pathname === '/'}>Home</a>
 						</li>
 						<li>
-							<a href="/convert" class:menu-active={page.url.pathname === '/convert'}
-								>Convert</a
-							>
+							<a href="/convert" class:menu-active={page.url.pathname === '/convert'}>
+								Convert
+							</a>
 						</li>
 						<li>
 							<a href="/api" class:menu-active={page.url.pathname === '/api'}>API</a>

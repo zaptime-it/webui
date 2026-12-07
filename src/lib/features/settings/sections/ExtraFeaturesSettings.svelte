@@ -224,11 +224,11 @@
 
 	{#if data.dataSource === DataSourceType.THIRD_PARTY_SOURCE && ('bitaxeEnabled' in data || 'miningPoolStats' in data || 'nostrZapNotify' in data)}
 		<div class="alert alert-warning text-sm mt-4">
-			<span
-				>⚠️ <strong>{m['warning']()}</strong>: {m[
+			<span>
+				⚠️ <strong>{m['warning']()}</strong>: {m[
 					'section.settings.thirdPartyExtrasWarning'
-				]()}</span
-			>
+				]()}
+			</span>
 		</div>
 	{/if}
 

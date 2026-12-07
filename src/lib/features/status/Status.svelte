@@ -83,8 +83,9 @@
 
 				<div class="flex flex-wrap gap-x-6 gap-y-3 text-sm">
 					<div class="flex min-w-0 flex-col gap-1">
-						<span class="text-base-content/70">{m['section.status.screenCycle']()}</span
-						>
+						<span class="text-base-content/70">
+							{m['section.status.screenCycle']()}
+						</span>
 						<button
 							id="timerStatusText"
 							type="button"
@@ -105,9 +106,9 @@
 					</div>
 
 					<div class="flex min-w-0 flex-col gap-1">
-						<span class="text-base-content/70"
-							>{m['section.status.doNotDisturb']()}</span
-						>
+						<span class="text-base-content/70">
+							{m['section.status.doNotDisturb']()}
+						</span>
 						<button
 							id="dndStatusText"
 							type="button"

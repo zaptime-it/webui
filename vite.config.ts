@@ -73,7 +73,7 @@ export default defineConfig({
 		// No rollupOptions.output here on purpose: SvelteKit's
 		// `bundleStrategy: 'single'` (kit.config.ts) owns cssCodeSplit and
 		// the entry/chunk/asset file names, and the LittleFS filename
-		// shortening lives in patches/@sveltejs__kit@3.1.0.patch. Anything set
+		// shortening lives in patches/@sveltejs__kit@3.5.0.patch. Anything set
 		// here is overridden by SvelteKit (it logs a "will be overridden"
 		// notice either way), so it would be dead config.
 		rolldownOptions: {

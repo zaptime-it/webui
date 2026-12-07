@@ -116,8 +116,10 @@
 			<code
 				class="text-xs px-1.5 py-0.5 rounded bg-base-200 text-base-content/70 whitespace-nowrap"
 				data-testid="suffixPrice-preview"
-				aria-hidden="true">{suffixPricePreview}</code
+				aria-hidden="true"
 			>
+				{suffixPricePreview}
+			</code>
 		</div>
 		<SwitchField
 			id="mowMode"
@@ -168,20 +170,23 @@
 		aria-describedby="price-marker-help"
 	>
 		<div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-			<span id="price-marker-heading" class="text-sm font-medium text-base-content/90"
-				>{m['section.settings.priceMarkerHeading']()}</span
-			>
+			<span id="price-marker-heading" class="text-sm font-medium text-base-content/90">
+				{m['section.settings.priceMarkerHeading']()}
+			</span>
 			<code
 				class="text-xs shrink-0 self-start whitespace-nowrap rounded bg-base-200 px-1.5 py-0.5 text-base-content/70 sm:self-center"
 				data-testid="sats-marker-preview"
 				aria-hidden="true"
-				>{#if markerPreview.markerStyle === 'btc'}<span class="btc-marker"
-						>{markerPreview.symbol}</span
-					>{:else if markerPreview.markerStyle === 'satoshi'}<span class="sats-glyph"
-						>{markerPreview.symbol}</span
-					>
-				{/if}{markerPreview.price}</code
 			>
+				{#if markerPreview.markerStyle === 'btc'}<span class="btc-marker">
+						{markerPreview.symbol}
+					</span>{:else if markerPreview.markerStyle === 'satoshi'}<span
+						class="sats-glyph"
+					>
+						{markerPreview.symbol}
+					</span>
+				{/if}{markerPreview.price}
+			</code>
 		</div>
 		<p id="price-marker-help" class="max-w-prose text-xs leading-snug text-base-content/65">
 			{m['section.settings.priceMarkerFontHelp']()}
@@ -236,9 +241,9 @@
 	{#if 'satsVariant' in data && (data.priceSymMode ?? 0) === 1}
 		<div class="mt-4" data-testid="sats-variant-picker">
 			<h5 class="font-semibold mb-1">{m['section.settings.satsVariant']()}</h5>
-			<small class="block mb-2 text-base-content/70"
-				>{m['section.settings.satsVariantHelp']()}</small
-			>
+			<small class="block mb-2 text-base-content/70">
+				{m['section.settings.satsVariantHelp']()}
+			</small>
 			<fieldset
 				class="grid gap-1.5"
 				style="grid-template-columns: repeat(8, minmax(0, 1fr));"

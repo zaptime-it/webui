@@ -64,12 +64,12 @@
 	</dl>
 	{#if incompatible}
 		<div class="alert alert-warning text-sm" data-testid="fw-too-old-banner">
-			<span
-				>⚠️ <strong>{m['warning']()}</strong>: {m['section.control.fwTooOld']({
+			<span>
+				⚠️ <strong>{m['warning']()}</strong>: {m['section.control.fwTooOld']({
 					min: ltrIsolate(MIN_FIRMWARE),
 					current: ltrIsolate(data?.gitRev ?? '?')
-				})}</span
-			>
+				})}
+			</span>
 		</div>
 	{/if}
 </section>
